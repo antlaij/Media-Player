@@ -1,0 +1,9 @@
+.video-container {
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  // border: 1 solid black;
+  video {
+    border: 0px solid red;
+  }
+}

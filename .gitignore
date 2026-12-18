@@ -12,6 +12,7 @@
 
 # Environment files
 /.env
+environment.*.ts
 
 # Angular CLI and build artefacts
 /.angular-cli.json

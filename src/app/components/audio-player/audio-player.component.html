@@ -1,0 +1,78 @@
+<div class="container">
+  <mat-toolbar color="primary" class="main-toolbar">
+    <span>Audio Player</span>
+    <span class="spacer"></span>
+    <mat-slide-toggle [(ngModel)]="enableAutoPlay">Auto Play</mat-slide-toggle>
+    <button *ngIf="!isSavingPlaylist" mat-raised-button color="primary" (click)="generatePlaylist()"><mat-icon>ballot</mat-icon> Generate Playlist Again</button>
+    <button *ngIf="canSavePlaylist" mat-icon-button color="warn" (click)="savePlaylist()"><mat-icon>save</mat-icon></button>
+    <button *ngIf="canAddPlaylist" mat-icon-button color="accent" (click)="addToFavPlaylist()"><mat-icon>add_comment</mat-icon></button>
+    <mat-progress-spinner *ngIf="isSavingPlaylist" class="example-margin" color="primary" mode="indeterminate" diameter="30"></mat-progress-spinner>
+    <mat-form-field>
+      <!-- <mat-label>Select a playlist</mat-label> -->
+      <mat-select [(value)]="selectedPlaylist" (selectionChange)="playlistChanged($event)">
+        <mat-option value="daily">Daily Playlist</mat-option>
+        <mat-option value="latest">latest Playlist</mat-option>
+        <mat-option value="archived">Archived Playlist</mat-option>
+        <mat-option value="favMusic">Favourite Music</mat-option>
+        <mat-option value="music">Music</mat-option>
+        <mat-option value="chart">Chinese Chart</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </mat-toolbar>
+
+  <div class="content">
+    <ag-grid-angular
+      id="audioGrid"
+      style="width: 100%; height: 720px;"
+      class="ag-theme-alpine"
+      [rowData]="files"
+      [defaultColDef]="defaultColDef"
+      [columnDefs]="columnDefs"
+      [rowHeight]="25"
+      [getRowNodeId]="getRowNodeId"
+      rowSelection="single"
+      [gridOptions]="gridOptions"
+      [rowDragManaged]="true"
+      [suppressMoveWhenRowDragging]="true"
+      [animateRows]="true"
+      (rowClicked)="onRowClicked($event)"
+      (gridReady)="onGridReady($event)">
+    </ag-grid-angular>
+  </div>
+
+  <div class="media-footer">
+    <mat-toolbar class="audio-footer" color="primary">
+      <mat-toolbar-row>
+         {{ state?.readableCurrentTime }}
+         <mat-slider class="time-slider" min="0" [max]="state?.duration" step="1" [value]="state?.currentTime" (input)="onSliderChangeEnd($event)" [disabled]="state?.error || currentFile.index === undefined"></mat-slider>
+         {{ state?.readableTimeLeft }} / {{ state?.readableDuration }}
+      </mat-toolbar-row>
+
+      <mat-toolbar-row class="media-action-bar">
+        <button mat-button (click)="rewind()">
+          <mat-icon mat-list-icon>fast_rewind</mat-icon>
+        </button>
+
+        <button mat-button [disabled]="isFirstPlaying()" (click)="previous()">
+          <mat-icon mat-list-icon>skip_previous</mat-icon>
+        </button>
+
+        <button mat-button (click)="play()" [disabled]="state?.error" *ngIf="!state?.playing">
+          <mat-icon mat-list-icon>play_arrow</mat-icon>
+        </button>
+
+        <button mat-button (click)="pause()" *ngIf="state?.playing">
+          <mat-icon mat-list-icon>pause</mat-icon>
+        </button>
+
+        <button  mat-button [disabled]="isLastPlaying()" (click)="next()">
+          <mat-icon mat-list-icon>skip_next</mat-icon>
+        </button>
+
+        <button  mat-button (click)="fastForward()">
+          <mat-icon mat-list-icon>fast_forward</mat-icon>
+        </button>
+      </mat-toolbar-row>
+    </mat-toolbar>
+  </div>
+</div>

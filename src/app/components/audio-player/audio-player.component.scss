@@ -1,0 +1,74 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #191919;
+  .main-toolbar {
+    background: #291531;
+    button, mat-progress-spinner {
+      margin: 10px;
+    }
+    .spacer {
+      flex: 1 1 auto;
+    }
+    .toolbar-btn {
+      font-size: 16px;
+      margin-right: 5px;
+      cursor: pointer;
+    }
+    @media only screen and (max-width: 600px) {
+      flex-direction: column;
+      height: 155px;
+    }
+  }
+
+  .content {
+    height: calc(100vh - 210px);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    .audio-item {
+      margin: 0.5rem 0;
+      color: #2f5d6b;
+      height: 40px;
+    }
+    .logo {
+      margin: 1rem 0;
+      text-align: center;
+      font-size: 16px;
+      color: #763fb5;
+      .mat-icon {
+        height: 30px !important;
+        width: 30px !important;
+        font-size: 30px !important;
+      }
+    }
+    .playing {
+      background-color: lightblue;
+    }
+  }
+
+  .media-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    .audio-footer {
+      background: #291531;
+    }
+    .time-slider {
+      width: 100% !important;
+      margin-left: 20px;
+      margin-right: 20px;
+    }
+    .media-action-bar {
+      width: 100%;
+      padding: 2.5rem;
+      justify-content: center;
+      .mat-icon {
+        height: 48px !important;
+        width: 48px !important;
+        font-size: 48px !important;
+      }
+    }
+  }
+}

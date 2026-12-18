@@ -1,0 +1,31 @@
+// Ref: https://www.ag-grid.com/javascript-grid-themes-provided/
+
+@import "~ag-grid-community/src/styles/ag-grid.scss";
+@import "~ag-grid-community/src/styles/ag-theme-alpine/sass/ag-theme-alpine-mixin.scss";
+
+.ag-theme-alpine {
+    @include ag-theme-alpine((
+        // Draw borders around most UI elements
+        borders: false,
+        // Background colour for all headers, including the grid header, panels etc
+        header-foreground-color: #95c5ef,
+        // Background colour for second level headings within UI components
+        subheader-background-color: null,
+        // Background colour for all headers, including the grid header, panels etc
+        header-background-color: #0d346b,
+        // Colour of text and icons in the header
+        background-color: #191919,
+        foreground-color: #2f5d6b,
+        odd-row-background-color: #191919,
+        selected-row-background-color: #8cffed,
+        // Colour of the border between grid rows, or null to display no border
+        row-border-color: #083c54,
+
+        //
+        // SIZING / PADDING / SPACING
+        //
+
+        // Horizontal padding for grid and header cells (vertical padding is not set explicitly, but inferred from row-height / header-height
+        cell-horizontal-padding: 2px,
+    ));
+}
